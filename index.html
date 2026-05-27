@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>دليل إسطنبول — أماكن مختارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:          #faf7f2;
+    --bg-soft:     #f3ede2;
+    --surface:     #ffffff;
+    --surface-2:   #fbf8f3;
+    --text:        #1a1614;
+    --text-soft:   #3a342e;
+    --muted:       #7a7268;
+    --muted-2:     #a39a8e;
+    --accent:      #b8763a;
+    --accent-dark: #8e5826;
+    --accent-soft: #ead7b8;
+    --border:      #ebe5dc;
+    --border-soft: #f0ebe2;
+    --shadow-sm:   0 1px 2px rgba(58,38,15,0.04), 0 1px 6px rgba(58,38,15,0.03);
+    --shadow-md:   0 4px 14px rgba(58,38,15,0.07), 0 14px 36px rgba(58,38,15,0.06);
+    --shadow-lg:   0 12px 40px rgba(58,38,15,0.10), 0 24px 60px rgba(58,38,15,0.08);
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 22px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    background:var(--bg);color:var(--text);
+    font-family:'Tajawal',-apple-system,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  img{display:block;max-width:100%}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  @media(max-width:680px){.wrap{padding:0 16px}}
+
+  /* ---------- Header (unified sticky bar: brand + city + search + filters) ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(250,247,242,0.92);
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .top-bar{
+    display:flex;align-items:center;gap:16px;
+    padding:14px 0 12px;
+    transition:max-height .28s ease, opacity .22s ease, padding .28s ease, margin .28s ease;
+    overflow:hidden;
+  }
+  .city-wrap{flex-shrink:0}
+  .search-wrap{flex:1;max-width:420px}
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;
+    background:linear-gradient(135deg,#d59555,#a8602a);
+    display:grid;place-items:center;color:#fff;
+    font-family:'Fraunces',serif;font-weight:800;font-size:22px;
+    box-shadow:var(--shadow-sm);
+  }
+  .brand h1{
+    font-family:'Fraunces',serif;font-size:20px;font-weight:800;
+    letter-spacing:-.2px;line-height:1;color:var(--text);
+  }
+  .brand p{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.4px}
+
+  .field{position:relative}
+  .field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .field input, .field select{
+    background:var(--surface);color:var(--text);
+    border:1px solid var(--border);
+    padding:11px 16px 11px 42px;
+    border-radius:var(--r-sm);
+    font-family:inherit;font-size:14px;font-weight:500;
+    transition:border-color .2s ease, box-shadow .2s ease;
+    min-width:200px;
+  }
+  .field input:focus, .field select:focus{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(184,118,58,0.12);
+  }
+  .field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-left:36px;padding-right:16px}
+  .field.select::after{
+    content:"";position:absolute;left:16px;top:50%;width:7px;height:7px;
+    border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+    transform:translateY(-70%) rotate(45deg);pointer-events:none;
+  }
+  .field.select svg{display:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:32px 0 24px}
+  .hero-stats{
+    display:flex;gap:32px;flex-wrap:wrap;
+  }
+  .stat .num{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--text);line-height:1}
+  .stat .lbl{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+
+  /* ---------- Filters ---------- */
+  .filter-block{
+    border-top:1px solid var(--border-soft);
+    padding:6px 0;
+  }
+  .filter-row{
+    padding:12px 0;display:flex;align-items:center;gap:16px;
+  }
+  .filter-row + .filter-row{padding-top:4px}
+  .filter-label{
+    font-size:12px;font-weight:700;color:var(--muted);
+    letter-spacing:1.5px;text-transform:uppercase;flex-shrink:0;min-width:64px;
+  }
+  .chips{
+    display:flex;gap:10px;overflow-x:auto;
+    scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    background:var(--surface);color:var(--text-soft);
+    border:1px solid var(--border);
+    padding:7px 13px;border-radius:999px;
+    font-size:12.5px;font-weight:600;
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    transition:all .18s ease;
+  }
+  .chip:hover{background:var(--bg-soft);border-color:var(--accent-soft)}
+  .chip.active{background:var(--text);color:#fff;border-color:var(--text);font-weight:700}
+  .chip .count{
+    font-size:10.5px;font-weight:700;opacity:.7;
+    padding:1px 6px;border-radius:999px;background:rgba(0,0,0,0.05);
+  }
+  .chip.active .count{background:rgba(255,255,255,0.18);opacity:.95}
+  .chip .emo{font-size:13px;line-height:1}
+
+  /* ---------- List ---------- */
+  .grid-meta{
+    padding:24px 0 10px;display:flex;justify-content:space-between;align-items:baseline;
+    color:var(--muted);font-size:13px;
+  }
+  .grid-meta b{color:var(--text);font-weight:700}
+
+  .list{
+    padding:6px 0 60px;display:flex;flex-direction:column;
+    background:var(--surface);
+    border:1px solid var(--border-soft);
+    border-radius:var(--r-md);
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    margin-top:12px;
+  }
+
+  .row{
+    display:flex;align-items:stretch;gap:22px;
+    padding:20px 22px;
+    border-bottom:1px solid var(--border-soft);
+    transition:background .2s ease;
+    position:relative;
+  }
+  .row:last-child{border-bottom:none}
+  .row:hover{background:var(--surface-2)}
+
+  /* Right side: large image (first child in RTL = right) */
+  .row-img{
+    flex-shrink:0;
+    width:260px;aspect-ratio:4/3;
+    border-radius:var(--r-sm);overflow:hidden;
+    background:var(--bg-soft);position:relative;
+    display:block;
+  }
+  .row-img img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .8s cubic-bezier(.2,.7,.2,1), opacity .4s ease, filter .4s ease;
+  }
+  .row-img img.is-swapping{opacity:.55;filter:blur(2px)}
+  .row:hover .row-img img{transform:scale(1.06)}
+
+  /* Middle: body content */
+  .row-body{
+    flex:1;min-width:0;
+    display:flex;flex-direction:column;justify-content:center;gap:10px;
+    padding:6px 0;
+  }
+  .row-title{
+    font-family:'Fraunces',serif;font-size:26px;font-weight:700;
+    line-height:1.2;letter-spacing:-.3px;color:var(--text);
+  }
+  .row-title a{
+    color:inherit;text-decoration:none;
+    background-image:linear-gradient(currentColor,currentColor);
+    background-size:0% 1.5px;background-repeat:no-repeat;background-position:right 90%;
+    transition:background-size .3s ease, color .18s ease;
+    padding-bottom:2px;
+  }
+  .row-title a:hover{
+    color:var(--accent-dark);
+    background-size:100% 1.5px;
+  }
+  .row-desc{color:var(--text-soft);font-size:15px;line-height:1.75;max-width:62ch}
+  .row-addr{
+    color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px;margin-top:2px;
+  }
+  .row-addr svg{flex-shrink:0;color:var(--accent);opacity:.85}
+
+  /* Left side: meta column */
+  .row-meta{
+    flex-shrink:0;width:140px;
+    display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+    padding:6px 0;
+  }
+  .row-num{
+    font-family:'Fraunces',serif;font-size:13px;font-weight:600;
+    color:var(--muted-2);letter-spacing:1px;
+  }
+  .row-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .row-tag{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--bg-soft);color:var(--text-soft);
+    border:1px solid var(--border-soft);
+    padding:8px 14px;border-radius:10px;
+    font-size:13.5px;font-weight:600;line-height:1.1;
+    white-space:nowrap;
+  }
+  .row-tag .emo{font-size:14px}
+
+  /* Empty */
+  .empty{
+    text-align:center;padding:80px 20px;color:var(--muted);
+    background:var(--surface);border:1px dashed var(--border);border-radius:var(--r-md);
+  }
+  .empty h3{font-family:'Fraunces',serif;color:var(--text);font-size:22px;margin-bottom:8px;font-weight:700}
+
+  /* Footer */
+  footer{
+    border-top:1px solid var(--border);
+    padding:36px 0 50px;text-align:center;color:var(--muted);font-size:13px;
+  }
+  footer .sig{
+    font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--text-soft);margin-bottom:6px;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media(max-width:780px){
+    /* Top bar wraps: row 1 = brand + city ; row 2 = full-width search ; row 3+ = filter chips */
+    .top-bar{flex-wrap:wrap;gap:10px;padding:12px 0 10px;max-height:240px;opacity:1}
+    /* Collapse top-bar on scroll (mobile only) — filter chips stay sticky */
+    header.is-scrolled .top-bar{
+      max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin:0;
+      pointer-events:none;
+    }
+    header.is-scrolled .filter-block{border-top:none}
+    .brand{flex:1;min-width:0}
+    .brand h1{font-size:17px}
+    .brand p{display:none}
+    .brand-mark{width:36px;height:36px;font-size:18px;border-radius:10px}
+    .city-wrap{flex-shrink:0}
+    .city-wrap select{min-width:0;padding:10px 36px 10px 14px;font-size:13px}
+    .search-wrap{order:99;flex-basis:100%;max-width:none}
+    .search-wrap input{width:100%;min-width:0;padding:11px 14px 11px 38px;font-size:14px}
+    .field input, .field select{min-width:0}
+
+    /* Filter rows */
+    .filter-block{padding:2px 0}
+    .filter-row{padding:8px 0;gap:8px}
+    .filter-label{display:none}
+    .chips{gap:6px}
+    .chip{
+      padding:5px 10px;font-size:11.5px;font-weight:600;gap:5px;
+    }
+    .chip .emo{font-size:11.5px}
+    .chip .count{font-size:10px;padding:1px 5px}
+
+    /* Hero */
+    .hero{padding:30px 0 18px}
+
+    /* List rows */
+    .list{border-radius:12px;margin-top:8px}
+    .row{
+      flex-direction:column;align-items:stretch;gap:12px;padding:14px;
+    }
+    .row-img{
+      width:100%;aspect-ratio:16/10;order:1;
+    }
+    .row-meta{
+      order:2;
+      width:100%;flex-direction:row;align-items:center;justify-content:space-between;
+      border-right:none;padding-right:0;margin-right:0;
+      gap:8px;flex-wrap:wrap;padding:0;
+    }
+    .row-num{order:2}
+    .row-tags{order:1;flex-direction:row;width:auto;flex-wrap:wrap;gap:6px}
+    .row-tag{padding:7px 12px;font-size:12.5px}
+    .row-tag .emo{font-size:13px}
+    .row-body{order:3;padding:0;gap:8px}
+    .row-title{font-size:21px;gap:8px}
+    .row-title .ext{font-size:10.5px;padding:4px 9px}
+    .row-desc{font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-mark">د</div>
+        <div>
+          <h1>دليل المدن</h1>
+          <p>أماكن مختارة بذوق</p>
+        </div>
+      </div>
+      <div class="field select city-wrap">
+        <select id="citySelect" onchange="onCityChange()">
+          <option value="istanbul" selected>إسطنبول</option>
+          <option value="riyadh">الرياض</option>
+        </select>
+      </div>
+      <div class="field search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="ابحث عن مكان… 🔍" oninput="render()" />
+      </div>
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-row">
+        <div class="filter-label">التصنيف</div>
+        <div class="chips" id="catChips"></div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-label">المنطقة</div>
+        <div class="chips" id="areaChips"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div class="hero-stats">
+    <div class="stat"><div class="num" id="totalCount">115</div><div class="lbl">مكان مُختار</div></div>
+    <div class="stat"><div class="num" id="catCount">8</div><div class="lbl">تصنيف</div></div>
+    <div class="stat"><div class="num" id="areaCount">15</div><div class="lbl">منطقة</div></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="grid-meta">
+    <div id="activeFilters" style="font-size:12px"></div>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">صُمم بشغف لمحبي إسطنبول</div>
+    <div>© 2026 · دليل المدن</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Categories (merged: breakfast → restaurant, lounge+club → nightlife)
+   ============================================================ */
+const CATEGORIES = [
+  { id:"all",        name:"الكل",         emoji:"✦" },
+  { id:"restaurant", name:"مطاعم",        emoji:"🍽" },
+  { id:"cafe",       name:"كافيهات",      emoji:"☕" },
+  { id:"rooftop",    name:"روف توب",      emoji:"🌆" },
+  { id:"nightlife",  name:"لاونج ونوادي", emoji:"🥂" },
+  { id:"dessert",    name:"حلويات",       emoji:"🍰" },
+  { id:"hotel",      name:"فنادق",        emoji:"🏨" },
+  { id:"mall",       name:"مولات وتسوق",  emoji:"🛍" },
+  { id:"landmark",   name:"معالم ومناطق", emoji:"📍" },
+];
+
+const AREAS = [
+  { id:"all",         name:"كل المناطق" },
+  { id:"nisantasi",   name:"نيشان تاشي" },
+  { id:"bebek",       name:"بِيبِك" },
+  { id:"kurucesme",   name:"كوروشيشمه" },
+  { id:"besiktas",    name:"بشكتاش" },
+  { id:"sisli",       name:"شِشلي" },
+  { id:"etiler",      name:"إتيلر" },
+  { id:"maslak",      name:"مسلك" },
+  { id:"beyoglu",     name:"بَي أوغلو" },
+  { id:"karakoy",     name:"كاراكوي" },
+  { id:"fatih",       name:"الفاتح" },
+  { id:"ortakoy",     name:"أورتاكوي" },
+  { id:"uskudar",     name:"أسكدار" },
+  { id:"sariyer",     name:"ساريير" },
+  { id:"kadikoy",     name:"كاديكوي" },
+  { id:"zeytinburnu", name:"زيتون بورنو" },
+  { id:"other",       name:"أخرى" },
+];
+
+function hashCode(s){
+  let h = 0;
+  for(let i=0;i<s.length;i++){ h = (h<<5) - h + s.charCodeAt(i); h |= 0; }
+  return Math.abs(h);
+}
+// Legacy helper for fallback keyword-based searches
+function img(q){
+  return `https://loremflickr.com/800/600/${encodeURIComponent(q)}?lock=${hashCode(q)}`;
+}
+// Primary image resolver: prefer cached Google Maps photo, fallback to Flickr by place name.
+function imgFor(place){
+  if(place.googleImg) return place.googleImg;
+  const tag = (place.name + ' istanbul')
+    .replace(/[^\p{L}\p{N} ,]/gu,'')
+    .trim();
+  return `https://loremflickr.com/800/600/${encodeURIComponent(tag)}?lock=${hashCode(place.name)}`;
+}
+
+/* ============================================================
+   Google Places integration — fetches real place photos and caches in localStorage
+   ============================================================ */
+const GOOGLE_API_KEY = 'AIzaSyAQZPTPIUNon4LX3G8mmmDtUs8zX4OYLtY';
+const GP_CACHE_KEY  = 'gp_photos_v3';  // bumped to invalidate old (less accurate) cache
+
+function loadCache(){
+  try { return JSON.parse(localStorage.getItem(GP_CACHE_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveCache(cache){
+  try { localStorage.setItem(GP_CACHE_KEY, JSON.stringify(cache)); } catch {}
+}
+
+// Build a precise search query using name + neighborhood + city
+function buildQuery(place){
+  const parts = [place.name];
+  if(place.area && place.area !== 'all' && place.area !== 'other'){
+    parts.push(place.area); // e.g. "nisantasi", "beyoglu"
+  }
+  if(!/istanbul/i.test(place.name)) parts.push('Istanbul');
+  return parts.join(' ');
+}
+
+// Fetch the first photo for a place via Places API (New) — Text Search
+async function fetchPlacePhoto(place){
+  const res = await fetch('https://places.googleapis.com/v1/places:searchText', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Goog-Api-Key': GOOGLE_API_KEY,
+      'X-Goog-FieldMask': 'places.id,places.displayName,places.photos,places.formattedAddress'
+    },
+    body: JSON.stringify({
+      textQuery: buildQuery(place),
+      languageCode: 'en',
+      maxResultCount: 1
+    })
+  });
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const data = await res.json();
+  const result = data.places && data.places[0];
+  if(!result || !result.photos || !result.photos[0]) return null;
+  // Sanity check: only accept the result if its address mentions Istanbul/Türkiye
+  const addr = (result.formattedAddress || '').toLowerCase();
+  if(addr && !/istanbul|türkiye|turkey/i.test(addr)) return null;
+  const photoName = result.photos[0].name; // "places/<ID>/photos/<REF>"
+  return `https://places.googleapis.com/v1/${photoName}/media?maxWidthPx=800&key=${GOOGLE_API_KEY}`;
+}
+
+// Update an image element in place when the Google photo arrives
+function setImageFor(place, url){
+  place.googleImg = url;
+  const el = document.querySelector(`img[data-place-id="${place.n}"]`);
+  if(el){
+    el.classList.add('is-swapping');
+    const probe = new Image();
+    probe.onload = () => {
+      el.src = url;
+      el.removeAttribute('data-fallback');
+      requestAnimationFrame(() => el.classList.remove('is-swapping'));
+    };
+    probe.onerror = () => el.classList.remove('is-swapping');
+    probe.src = url;
+  }
+}
+
+// Hydrate all places' photos from Google in parallel batches
+async function hydrateGooglePhotos(){
+  const cache = loadCache();
+
+  // Pass 1: apply cache instantly
+  for(const p of PLACES){
+    if(cache[p.name]){ setImageFor(p, cache[p.name]); }
+  }
+
+  // Pass 2: fetch only the missing ones
+  const missing = PLACES.filter(p => !cache[p.name]);
+  if(missing.length === 0) return;
+
+  const BATCH = 6;
+  for(let i = 0; i < missing.length; i += BATCH){
+    const slice = missing.slice(i, i + BATCH);
+    await Promise.allSettled(slice.map(async p => {
+      try {
+        const url = await fetchPlacePhoto(p);
+        if(url){
+          cache[p.name] = url;
+          setImageFor(p, url);
+        }
+      } catch(e){
+        console.warn('GP fetch failed for', p.name, e.message);
+      }
+    }));
+    saveCache(cache);
+  }
+}
+function maps(name){
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+' Istanbul')}`;
+}
+
+/* ============================================================
+   Places — each `cats` can contain ONE or MULTIPLE categories
+   ============================================================ */
+const PLACES = [
+  { n:1,  name:"360 Istanbul", cats:["rooftop","nightlife"], area:"beyoglu", desc:"روف توب مشهور جدًا بإطلالة بانورامية وسهر جميل.", addr:"شارع الاستقلال، بَي أوغلو", img:img("istanbul,rooftop,skyline,night") },
+  { n:2,  name:"Akali Galataport", cats:["restaurant"], area:"karakoy", desc:"برجر ولحم بجلسة عصرية في غالاتابورت.", addr:"غالاتابورت، كاراكوي", img:img("burger,steakhouse,modern") },
+  { n:3,  name:"Antica Locanda", cats:["restaurant"], area:"nisantasi", desc:"مطعم إيطالي هادئ وأنيق.", addr:"نيشان تاشي، شِشلي", img:img("italian,restaurant,trattoria") },
+  { n:4,  name:"Antiochia", cats:["restaurant"], area:"beyoglu", desc:"من أفضل المطاعم التركية والشرقية بالقائمة.", addr:"شارع المينا، بَي أوغلو", img:img("turkish,kebab,mezze") },
+  { n:5,  name:"Arada Beyrut", cats:["restaurant"], area:"nisantasi", desc:"مطعم لبناني مشهور جدًا بالطعم والأجواء.", addr:"نيشان تاشي", img:img("lebanese,mezze,fattoush") },
+  { n:6,  name:"Aşşk Kahve", cats:["cafe","restaurant"], area:"kurucesme", desc:"كافيه مشهور بإطلالته وجلساته الجميلة.", addr:"كوروشيشمه، البوسفور", img:img("cafe,bosphorus,terrace") },
+  { n:7,  name:"Bebek", cats:["landmark"], area:"bebek", desc:"منطقة راقية جدًا للمشي والفطور والقهوة.", addr:"بِيبِك، البوسفور الأوروبي", img:img("bebek,istanbul,coast") },
+  { n:8,  name:"Beşiktaş", cats:["landmark"], area:"besiktas", desc:"منطقة حيوية مليانة مطاعم وكافيهات.", addr:"بشكتاش، البوسفور", img:img("besiktas,istanbul,street") },
+  { n:9,  name:"BOAC Soft Serve", cats:["dessert"], area:"nisantasi", desc:"حلويات وآيسكريم خفيف ولذيذ.", addr:"نيشان تاشي", img:img("softserve,icecream,minimal") },
+  { n:10, name:"Bonyvex", cats:["restaurant"], area:"etiler", desc:"مطعم بجلسات خارجية لطيفة.", addr:"إتيلر، شِشلي", img:img("restaurant,outdoor,patio") },
+  { n:11, name:"Cash Club Istanbul", cats:["nightlife"], area:"beyoglu", desc:"كلوب عربي وأجواء سهر.", addr:"تقسيم، بَي أوغلو", img:img("nightclub,party,lights") },
+  { n:12, name:"Casius Antioch Kitchen", cats:["restaurant"], area:"fatih", desc:"فطور وأكل شرقي بجودة ممتازة.", addr:"الفاتح", img:img("antakya,arabic,breakfast") },
+  { n:13, name:"Chef Eyad Taksim", cats:["restaurant"], area:"beyoglu", desc:"مطعم عربي معروف بالمشاوي واللحوم.", addr:"تقسيم، بَي أوغلو", img:img("grill,arabic,kebab") },
+  { n:14, name:"Çeşme Bazlama Kahvaltı", cats:["restaurant"], area:"nisantasi", desc:"فطور تركي مفتوح ومتنوع جدًا.", addr:"نيشان تاشي", img:img("turkish,breakfast,kahvalti") },
+  { n:15, name:"City's Nişantaşı", cats:["mall"], area:"nisantasi", desc:"مول راقٍ وسط نيشان تاشي.", addr:"تشفلك جاد., نيشان تاشي", img:img("luxury,mall,interior") },
+  { n:16, name:"Cipriani Istanbul", cats:["restaurant"], area:"kurucesme", desc:"إيطالي فاخر جدًا وخدمة راقية.", addr:"كوروشيشمه، البوسفور", img:img("fine,italian,dining,elegant") },
+  { n:17, name:"Cookshop", cats:["restaurant","cafe"], area:"bebek", desc:"مطعم مشهور للفطور والأكل اليومي.", addr:"بِيبِك", img:img("brunch,bistro,cafe") },
+  { n:18, name:"Da Mario", cats:["restaurant"], area:"etiler", desc:"إيطالي كلاسيكي فاخر.", addr:"إتيلر، شِشلي", img:img("pasta,classic,italian") },
+  { n:19, name:"Divan Brasserie Bebek", cats:["restaurant","cafe"], area:"bebek", desc:"فطور وقهوة بإطلالة جميلة.", addr:"بِيبِك، البوسفور", img:img("brasserie,breakfast,coffee") },
+  { n:20, name:"Escape Club İstanbul", cats:["nightlife"], area:"maslak", desc:"نايت كلوب حديث ومشهور.", addr:"مسلك، شِشلي", img:img("nightclub,neon,modern") },
+  { n:21, name:"Espressolab Bebek", cats:["cafe"], area:"bebek", desc:"من أجمل فروع إسبريسولاب.", addr:"بِيبِك", img:img("espresso,specialty,coffee") },
+  { n:22, name:"Eyüp Sabri Tuncer", cats:["mall"], area:"other", desc:"علامة تركية مشهورة بالعطور.", addr:"عدة فروع، إسطنبول", img:img("perfume,bottles,boutique") },
+  { n:23, name:"Factory Karaköy", cats:["cafe"], area:"karakoy", desc:"كوفي وحلويات بأجواء شبابية.", addr:"كاراكوي، بَي أوغلو", img:img("karakoy,coffee,modern") },
+  { n:24, name:"Fatih Hotel Corner", cats:["hotel"], area:"fatih", desc:"فندق اقتصادي بسيط في الفاتح.", addr:"الفاتح، المدينة القديمة", img:img("hotel,room,classic") },
+  { n:25, name:"Feluka Seafood Restaurant", cats:["restaurant"], area:"kurucesme", desc:"مطعم بحري بإطلالة جميلة.", addr:"كوروشيشمه، البوسفور", img:img("seafood,bosphorus,fish") },
+  { n:26, name:"FLEKK", cats:["nightlife"], area:"nisantasi", desc:"لاونج أنيق للسهر الهادئ.", addr:"نيشان تاشي", img:img("lounge,interior,elegant") },
+  { n:27, name:"Flinta Cocktail Bar Rooftop", cats:["rooftop","nightlife"], area:"beyoglu", desc:"روف توب كوكتيل بأجواء جميلة.", addr:"غلطة، بَي أوغلو", img:img("cocktail,bar,rooftop,night") },
+  { n:28, name:"FRANKIE", cats:["rooftop","restaurant"], area:"beyoglu", desc:"مطعم وسهر بإطلالة رائعة.", addr:"السوهو هاوس، بَي أوغلو", img:img("rooftop,dinner,view,city") },
+  { n:29, name:"Galata Tower", cats:["landmark"], area:"beyoglu", desc:"من أشهر معالم إسطنبول التاريخية.", addr:"غلطة، بَي أوغلو", img:img("galata,tower,istanbul") },
+  { n:30, name:"Geyik", cats:["restaurant"], area:"beyoglu", desc:"أجواء شبابية ولطيفة.", addr:"جيهانغير، بَي أوغلو", img:img("bistro,trendy,deer") },
+  { n:31, name:"Ghalia Lounge", cats:["nightlife"], area:"sisli", desc:"لاونج عربي مشهور بالشيشة والجلسات.", addr:"شِشلي", img:img("shisha,lounge,arabic") },
+  { n:32, name:"Göçmen Nişantaşı Artisan Bakery", cats:["restaurant","cafe"], area:"nisantasi", desc:"مخبوزات وفطور ممتاز.", addr:"نيشان تاشي", img:img("artisan,bakery,bread") },
+  { n:33, name:"Grandma", cats:["cafe"], area:"karakoy", desc:"كافيه هادئ بأجواء منزلية.", addr:"كاراكوي", img:img("cozy,cafe,vintage") },
+  { n:34, name:"Gülmahal Restaurant Kafe", cats:["restaurant","cafe"], area:"fatih", desc:"فطور تركي بجلسة رايقة.", addr:"الفاتح", img:img("turkish,tea,breakfast") },
+  { n:35, name:"Hanegan Türk Mutfağı", cats:["restaurant"], area:"sisli", desc:"مطعم تركي محلي بجودة جيدة.", addr:"شِشلي", img:img("turkish,cuisine,local") },
+  { n:36, name:"HUBB 77 Restaurant", cats:["restaurant","nightlife"], area:"kurucesme", desc:"مطعم وسهر بإطلالة بحرية.", addr:"كوروشيشمه، البوسفور", img:img("bosphorus,restaurant,sea") },
+  { n:37, name:"HuQQa Emaar", cats:["nightlife","restaurant"], area:"uskudar", desc:"شيشة وأكل وجلسات فخمة.", addr:"إعمار سكوير، أسكدار", img:img("luxury,lounge,shisha") },
+  { n:38, name:"HuQQa Kuruçeşme", cats:["nightlife","restaurant"], area:"kurucesme", desc:"إطلالة بحرية قوية وأجواء مشهورة.", addr:"كوروشيشمه، البوسفور", img:img("bosphorus,lounge,outdoor") },
+  { n:39, name:"Humaliva Chocolate Coffee", cats:["cafe","dessert"], area:"nisantasi", desc:"شوكولاتة وقهوة بأجواء لطيفة.", addr:"نيشان تاشي", img:img("chocolate,cafe,truffle") },
+  { n:40, name:"İsmet Baba Fish Restaurant", cats:["restaurant"], area:"uskudar", desc:"مطعم سمك كلاسيكي على البوسفور.", addr:"كوزغونجوك، أسكدار", img:img("fish,restaurant,bosphorus") },
+  { n:41, name:"Istinye Park", cats:["mall"], area:"sariyer", desc:"من أفخم مولات إسطنبول.", addr:"إستينيه، ساريير", img:img("luxury,shopping,mall,modern") },
+  { n:42, name:"İstiklal Caddesi", cats:["landmark"], area:"beyoglu", desc:"أشهر شارع سياحي في إسطنبول.", addr:"تقسيم، بَي أوغلو", img:img("istiklal,street,tram") },
+  { n:43, name:"Istanbul Cevahir Shopping Mall", cats:["mall"], area:"sisli", desc:"من أكبر مولات إسطنبول.", addr:"شِشلي", img:img("shopping,mall,large") },
+  { n:44, name:"Istanbul Museum of Modern Art", cats:["landmark"], area:"karakoy", desc:"متحف عصري بإطلالة جميلة.", addr:"غالاتابورت، كاراكوي", img:img("modern,art,museum") },
+  { n:45, name:"Karaköy", cats:["landmark"], area:"karakoy", desc:"منطقة عصرية مليانة كافيهات.", addr:"كاراكوي، بَي أوغلو", img:img("karakoy,istanbul,street") },
+  { n:46, name:"Kruvasan", cats:["cafe","restaurant"], area:"nisantasi", desc:"فطور وقهوة بجلسة مريحة.", addr:"نيشان تاشي", img:img("croissant,coffee,morning") },
+  { n:47, name:"Kuleli Yakamoz Restaurant", cats:["restaurant"], area:"uskudar", desc:"مطعم بإطلالة بحرية رومانسية.", addr:"كولِلي، البوسفور الآسيوي", img:img("romantic,seaside,dinner") },
+  { n:48, name:"Kurukahveci Mehmet Efendi", cats:["cafe"], area:"fatih", desc:"أشهر قهوة تركية تقليدية.", addr:"إيمينونو، الفاتح", img:img("turkish,coffee,traditional") },
+  { n:49, name:"Kuzubeyi Kuzu Cevirme", cats:["restaurant"], area:"sisli", desc:"مشهور باللحم التركي.", addr:"شِشلي", img:img("lamb,turkish,grill,roast") },
+  { n:50, name:"Lokma", cats:["restaurant"], area:"bebek", desc:"مطعم مشهور بجودة الأكل.", addr:"بِيبِك", img:img("mediterranean,restaurant,plating") },
+  { n:51, name:"MADO Taksim Meydan", cats:["dessert"], area:"beyoglu", desc:"حلويات وآيسكريم تركي مشهور.", addr:"ساحة تقسيم", img:img("turkish,icecream,baklava") },
+  { n:52, name:"Madhu's Istanbul", cats:["restaurant"], area:"nisantasi", desc:"مطعم هندي فاخر.", addr:"نيشان تاشي", img:img("indian,fine,dining,curry") },
+  { n:53, name:"Mandarin Oriental Bosphorus", cats:["hotel"], area:"kurucesme", desc:"أفخم تجربة إقامة وإطلالة على البوسفور.", addr:"كوروشيشمه، البوسفور", img:img("luxury,hotel,bosphorus") },
+  { n:54, name:"Maslak", cats:["landmark"], area:"maslak", desc:"منطقة حديثة مليانة مطاعم ومولات.", addr:"مسلك، شِشلي", img:img("maslak,skyline,towers") },
+  { n:55, name:"Mayson Istanbul", cats:["nightlife"], area:"sisli", desc:"شيشة وأجواء عربية حديثة.", addr:"شِشلي", img:img("modern,lounge,arabic") },
+  { n:56, name:"Meat Moot Bosphorus", cats:["restaurant"], area:"ortakoy", desc:"مطعم لحم بإطلالة جميلة على البوسفور.", addr:"أورتاكوي، البوسفور", img:img("steak,bosphorus,view") },
+  { n:57, name:"Metropolitan Hotels Bosphorus", cats:["hotel"], area:"besiktas", desc:"فندق قريب من البحر بإطلالات ممتازة.", addr:"بشكتاش", img:img("hotel,bosphorus,view") },
+  { n:58, name:"MiniBar Istanbul", cats:["nightlife"], area:"beyoglu", desc:"بار صغير بأجواء بسيطة.", addr:"غلطة، بَي أوغلو", img:img("cozy,bar,intimate") },
+  { n:59, name:"Moretenders' Cocktail Crib & Sushi", cats:["nightlife","restaurant"], area:"nisantasi", desc:"كوكتيلات وسوشي بأجواء مودرن.", addr:"نيشان تاشي", img:img("sushi,cocktail,modern") },
+  { n:60, name:"Mornings In Pera", cats:["cafe","restaurant"], area:"beyoglu", desc:"كوفي جميل للفطور.", addr:"بيرا، بَي أوغلو", img:img("pera,coffee,morning,bright") },
+  { n:61, name:"Mum's Cafe", cats:["cafe","restaurant"], area:"kadikoy", desc:"كافيه فطور مشهور.", addr:"كاديكوي، الجانب الآسيوي", img:img("cafe,brunch,homemade,light") },
+  { n:62, name:"Namlı Gurme", cats:["restaurant"], area:"karakoy", desc:"من أشهر أماكن الفطور والجبن.", addr:"كاراكوي", img:img("cheese,deli,turkish") },
+  { n:63, name:"Namlı Rumeli Köftecisi", cats:["restaurant"], area:"karakoy", desc:"كوفتة تركية شعبية ممتازة.", addr:"كاراكوي", img:img("kofte,turkish,meatball") },
+  { n:64, name:"Nefesso Coffee", cats:["cafe"], area:"nisantasi", desc:"كوفي هادئ ومريح.", addr:"نيشان تاشي", img:img("minimal,coffee,shop") },
+  { n:65, name:"Ninda", cats:["restaurant","cafe"], area:"nisantasi", desc:"مخبوزات وفطور خفيف.", addr:"نيشان تاشي", img:img("pastry,bakery,breakfast,light") },
+  { n:66, name:"Nişantaşı", cats:["landmark"], area:"nisantasi", desc:"أرقى منطقة للتسوق والكافيهات.", addr:"نيشان تاشي، شِشلي", img:img("nisantasi,luxury,boutique") },
+  { n:67, name:"Nobu Istanbul", cats:["restaurant"], area:"besiktas", desc:"تجربة يابانية عالمية فاخرة.", addr:"الميتروبوليتان، بشكتاش", img:img("nobu,japanese,sushi,upscale") },
+  { n:68, name:"NOIR PARFUM", cats:["mall"], area:"other", desc:"محل عطور بروائح فاخرة.", addr:"عدة فروع", img:img("perfume,luxury,bottle") },
+  { n:69, name:"Novikov Istanbul Restaurant & Bar", cats:["restaurant","nightlife"], area:"nisantasi", desc:"مطعم عصري فاخر وسوشي ممتاز.", addr:"نيشان تاشي", img:img("novikov,fine,dining,sushi") },
+  { n:70, name:"N'EVET İstanbul Rooftop", cats:["rooftop","restaurant"], area:"karakoy", desc:"روف توب فاخر جدًا وأجواء راقية.", addr:"غالاتابورت، كاراكوي", img:img("rooftop,luxury,fine,dining") },
+  { n:71, name:"Oba Restaurant Cafe", cats:["restaurant","cafe","nightlife"], area:"ortakoy", desc:"مطعم وشيشة على البحر.", addr:"أورتاكوي، البوسفور", img:img("seaside,cafe,turkey,shisha") },
+  { n:72, name:"OCAK", cats:["restaurant"], area:"besiktas", desc:"مطعم راقٍ مناسب للعشاء والسهر.", addr:"بشكتاش", img:img("fine,dinner,modern,turkish") },
+  { n:73, name:"Olden 1772", cats:["restaurant","cafe"], area:"karakoy", desc:"فطور وأجواء تراثية جميلة.", addr:"كاراكوي", img:img("heritage,breakfast,vintage") },
+  { n:74, name:"Oligark Istanbul", cats:["nightlife"], area:"kurucesme", desc:"سهر بإطلالة جميلة على البحر.", addr:"كوروشيشمه", img:img("luxury,lounge,sea,bosphorus") },
+  { n:75, name:"Origami Kruvasan", cats:["cafe","restaurant"], area:"nisantasi", desc:"كرواسون وقهوة مختصة ممتازة.", addr:"نيشان تاشي", img:img("croissant,specialty,coffee,paper") },
+  { n:76, name:"Ortaköy", cats:["landmark"], area:"ortakoy", desc:"منطقة بحرية جميلة ومشهورة.", addr:"أورتاكوي، البوسفور", img:img("ortakoy,mosque,bosphorus") },
+  { n:77, name:"Paper Moon", cats:["restaurant"], area:"etiler", desc:"إيطالي أنيق ومشهور.", addr:"إتيلر، شِشلي", img:img("italian,elegant,dining,white") },
+  { n:78, name:"Pasha Club İstanbul", cats:["nightlife"], area:"beyoglu", desc:"كلوب وسهر صاخب.", addr:"تقسيم", img:img("club,dj,party,lights") },
+  { n:79, name:"Patatos", cats:["restaurant"], area:"other", desc:"فاست فود مشهور بالبطاطس.", addr:"عدة فروع", img:img("fries,fastfood,potato") },
+  { n:80, name:"Petra Roasting Co.", cats:["cafe"], area:"karakoy", desc:"قهوة مختصة ممتازة جدًا.", addr:"كاراكوي", img:img("roastery,specialty,coffee,beans") },
+  { n:81, name:"Poff&Stroop", cats:["dessert"], area:"nisantasi", desc:"حلويات ووافل أوروبية.", addr:"نيشان تاشي", img:img("waffle,dessert,sweet") },
+  { n:82, name:"PUUFU Ortaköy", cats:["cafe","dessert"], area:"ortakoy", desc:"كافيه وحلويات بأجواء أورتاكوي.", addr:"أورتاكوي", img:img("cafe,dessert,bosphorus,view") },
+  { n:83, name:"Radisson Blu Hotel, Istanbul Pera", cats:["hotel"], area:"beyoglu", desc:"فندق بإطلالة جميلة على بيرا.", addr:"بيرا، بَي أوغلو", img:img("modern,hotel,room,city") },
+  { n:84, name:"Raymond Hotel Old City", cats:["hotel"], area:"fatih", desc:"فندق قريب من المعالم التاريخية.", addr:"السلطان أحمد، الفاتح", img:img("historic,hotel,istanbul,sultanahmet") },
+  { n:85, name:"Roof Mezze 360 Restaurant", cats:["rooftop","restaurant"], area:"fatih", desc:"مطعم مطل بإطلالة بانورامية جميلة.", addr:"السلطان أحمد، الفاتح", img:img("panoramic,rooftop,mezze,view") },
+  { n:86, name:"RUBY", cats:["nightlife"], area:"bebek", desc:"مشهور بالإطلالة والسهر.", addr:"بِيبِك", img:img("lounge,bosphorus,red,intimate") },
+  { n:87, name:"Salt Fried Chicken", cats:["restaurant"], area:"other", desc:"مطعم دجاج وفاست فود عصري.", addr:"عدة فروع", img:img("fried,chicken,modern,fastcasual") },
+  { n:88, name:"Sarayburnu Çay Bahçesi", cats:["cafe"], area:"fatih", desc:"جلسة شاي بإطلالة بحرية.", addr:"سراي بورنو، الفاتح", img:img("turkish,tea,garden,sea") },
+  { n:89, name:"Sa Va Anatolian Breakfast House", cats:["restaurant"], area:"bebek", desc:"فطور تركي متنوع جدًا.", addr:"بِيبِك", img:img("anatolian,breakfast,spread,turkish") },
+  { n:90, name:"Scalini Istanbul", cats:["restaurant"], area:"bebek", desc:"إيطالي راقٍ بأجواء هادئة.", addr:"بِيبِك", img:img("italian,romantic,restaurant,calm") },
+  { n:91, name:"SCATOLA", cats:["nightlife"], area:"nisantasi", desc:"جلسات اجتماعية وسهر.", addr:"نيشان تاشي", img:img("social,lounge,modern,interior") },
+  { n:92, name:"Seraf Restaurant", cats:["restaurant"], area:"besiktas", desc:"أكل تركي بستايل عصري راقٍ.", addr:"بشكتاش", img:img("modern,turkish,plating,fine") },
+  { n:93, name:"Şişli", cats:["landmark"], area:"sisli", desc:"منطقة مركزية مليانة فنادق ومولات.", addr:"شِشلي، إسطنبول الأوروبية", img:img("sisli,istanbul,city,street") },
+  { n:94, name:"Sortie", cats:["nightlife"], area:"kurucesme", desc:"من أشهر أماكن السهر في إسطنبول.", addr:"كوروشيشمه، البوسفور", img:img("sortie,club,bosphorus,night") },
+  { n:95, name:"spada coffee", cats:["cafe"], area:"nisantasi", desc:"جلسة لطيفة وقهوة جيدة.", addr:"نيشان تاشي", img:img("specialty,coffee,minimal,bright") },
+  { n:96, name:"Spago Istanbul by Wolfgang Puck", cats:["restaurant"], area:"nisantasi", desc:"مطعم عالمي بإطلالة وأجواء upscale.", addr:"سان ريجيس، نيشان تاشي", img:img("spago,fine,dining,upscale") },
+  { n:97, name:"Sultan Murat Plateau", cats:["landmark"], area:"other", desc:"طبيعة خضراء وأجواء هادئة.", addr:"خارج إسطنبول", img:img("nature,plateau,green,mountain") },
+  { n:98, name:"Tarabya", cats:["landmark"], area:"sariyer", desc:"منطقة بحرية هادئة وفخمة.", addr:"تارابيا، ساريير", img:img("tarabya,bay,istanbul,calm") },
+  { n:99, name:"The Market", cats:["restaurant","nightlife"], area:"nisantasi", desc:"مطعم رايق مناسب للعشاء والشيشة.", addr:"نيشان تاشي", img:img("market,restaurant,dinner,modern") },
+  { n:100, name:"The Ottomans Kitchen", cats:["restaurant"], area:"fatih", desc:"مطعم عثماني مشهور جدًا.", addr:"السلطان أحمد", img:img("ottoman,cuisine,heritage") },
+  { n:101, name:"The Roof at The Ritz-Carlton", cats:["rooftop","restaurant"], area:"sisli", desc:"جلسة غروب وعشاء بإطلالة رائعة.", addr:"الريتز كارلتون، شِشلي", img:img("ritzcarlton,rooftop,sunset,luxury") },
+  { n:102, name:"Ulus 29", cats:["rooftop","restaurant","nightlife"], area:"besiktas", desc:"مطعم فاخر جدًا بإطلالة مميزة.", addr:"أولوس، بشكتاش", img:img("luxury,view,fine,dining,istanbul") },
+  { n:103, name:"Ulus Cafe", cats:["cafe","nightlife"], area:"besiktas", desc:"فطور وشيشة وجلسات طويلة.", addr:"أولوس، بشكتاش", img:img("cafe,view,bosphorus,terrace") },
+  { n:104, name:"Üsküdar", cats:["landmark"], area:"uskudar", desc:"أجواء إسطنبول الكلاسيكية.", addr:"أسكدار، الجانب الآسيوي", img:img("uskudar,mosque,sunset,asian") },
+  { n:105, name:"Vadistanbul Shopping Mall", cats:["mall"], area:"sariyer", desc:"مول حديث بجلسات وحديقة جميلة.", addr:"أيازاغا، ساريير", img:img("vadistanbul,mall,modern,outdoor") },
+  { n:106, name:"Vakko Hotel And Residence", cats:["hotel"], area:"nisantasi", desc:"بوتيك هوتيل فاخر جدًا.", addr:"نيشان تاشي", img:img("boutique,hotel,luxury,design") },
+  { n:107, name:"Van Kahvaltı Evi", cats:["restaurant"], area:"beyoglu", desc:"من أشهر أماكن الفطور التركي.", addr:"جيهانغير، بَي أوغلو", img:img("van,kahvalti,breakfast,turkish") },
+  { n:108, name:"Yeni Mosque", cats:["landmark"], area:"fatih", desc:"مسجد تاريخي جميل قرب السوق المصري.", addr:"إيمينونو، الفاتح", img:img("yeni,mosque,istanbul,architecture") },
+  { n:109, name:"Yıldız Life Hotel", cats:["hotel"], area:"sisli", desc:"فندق اقتصادي بموقع جيد.", addr:"شِشلي", img:img("budget,hotel,turkey,room") },
+  { n:110, name:"Zaaf İstanbul", cats:["restaurant"], area:"nisantasi", desc:"مطعم تركي عصري أنيق.", addr:"نيشان تاشي", img:img("modern,turkish,restaurant,elegant") },
+  { n:111, name:"Zebra Lounge Port", cats:["nightlife"], area:"karakoy", desc:"لاونج مرتب بإطلالة بحرية.", addr:"غالاتابورت، كاراكوي", img:img("lounge,seaport,modern,galataport") },
+  { n:112, name:"Zennup1844 Fişekhane", cats:["restaurant"], area:"zeytinburnu", desc:"تجربة تركية تراثية حديثة.", addr:"فيشخانة، زيتون بورنو", img:img("ottoman,heritage,dining,modern") },
+  { n:113, name:"Zeytin Garden Breakfast", cats:["restaurant"], area:"sariyer", desc:"فطور تركي بجلسات خارجية جميلة.", addr:"ساريير", img:img("garden,breakfast,olive,outdoor") },
+  { n:114, name:"Zorlu Center", cats:["mall"], area:"besiktas", desc:"أفخم مولات إسطنبول وبراندات عالمية.", addr:"زنجرلي كويو، بشكتاش", img:img("zorlu,luxury,mall,architecture") },
+  { n:115, name:"Zuma Istanbul", cats:["restaurant"], area:"karakoy", desc:"ياباني فاخر جدًا وأجواؤه upscale.", addr:"غالاتابورت، كاراكوي", img:img("zuma,japanese,upscale,robatayaki") },
+];
+
+/* ============================================================
+   State + rendering
+   ============================================================ */
+let activeCat  = "all";
+let activeArea = "all";
+
+const catMap  = Object.fromEntries(CATEGORIES.map(c=>[c.id,c]));
+const areaMap = Object.fromEntries(AREAS.map(a=>[a.id,a]));
+
+function countCat(id){
+  return id==="all" ? PLACES.length : PLACES.filter(p=>p.cats.includes(id)).length;
+}
+function countArea(id){
+  return id==="all" ? PLACES.length : PLACES.filter(p=>p.area===id).length;
+}
+
+function renderCatChips(){
+  document.getElementById("catChips").innerHTML = CATEGORIES.map(c=>`
+    <button class="chip ${activeCat===c.id?'active':''}" onclick="setCat('${c.id}')">
+      <span class="emo">${c.emoji}</span>
+      <span>${c.name}</span>
+      <span class="count">${countCat(c.id)}</span>
+    </button>`).join("");
+}
+function renderAreaChips(){
+  document.getElementById("areaChips").innerHTML = AREAS.map(a=>`
+    <button class="chip ${activeArea===a.id?'active':''}" onclick="setArea('${a.id}')">
+      <span>${a.name}</span>
+      <span class="count">${countArea(a.id)}</span>
+    </button>`).join("");
+}
+
+function setCat(id){ activeCat = id; renderCatChips(); render(); }
+function setArea(id){ activeArea = id; renderAreaChips(); render(); }
+
+function render(){
+  const root = document.getElementById("list");
+  const q = (document.getElementById("searchInput").value||"").trim().toLowerCase();
+
+  let list = PLACES.filter(p =>
+    (activeCat==="all"  || p.cats.includes(activeCat)) &&
+    (activeArea==="all" || p.area===activeArea)
+  );
+  if(q){
+    list = list.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q) ||
+      (p.addr||"").toLowerCase().includes(q)
+    );
+  }
+
+  const bits = [];
+  if(activeCat !=="all") bits.push(catMap[activeCat].name);
+  if(activeArea!=="all") bits.push(areaMap[activeArea].name);
+  document.getElementById("activeFilters").innerHTML =
+    bits.length
+      ? `<span style="color:var(--muted)">مفلتر بـ </span><b style="color:var(--accent-dark)">${bits.join(" · ")}</b>`
+      : "";
+
+  if(list.length === 0){
+    root.innerHTML = `<div class="empty"><h3>لا توجد نتائج</h3><p>جرّب تصنيف آخر أو غيّر المنطقة.</p></div>`;
+    return;
+  }
+
+  root.innerHTML = list.map(p => {
+    const tags = p.cats.map(id=>{
+      const c = catMap[id] || {name:id,emoji:""};
+      return `<span class="row-tag"><span class="emo">${c.emoji}</span>${c.name}</span>`;
+    }).join("");
+    return `
+    <article class="row">
+      <a class="row-img" href="${maps(p.name)}" target="_blank" rel="noopener" aria-label="افتح ${p.name} في خرائط جوجل">
+        <img data-place-id="${p.n}" src="${imgFor(p)}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.fallback||'https://loremflickr.com/800/600/istanbul,turkey'" data-fallback="${p.img}" />
+      </a>
+      <div class="row-body">
+        <h3 class="row-title">
+          <a href="${maps(p.name)}" target="_blank" rel="noopener" title="افتح ${p.name} في خرائط جوجل">${p.name}</a>
+        </h3>
+        <p class="row-desc">${p.desc}</p>
+        <div class="row-addr">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 7-8 13-8 13s-8-6-8-13a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>${p.addr}</span>
+        </div>
+      </div>
+      <div class="row-meta">
+        <div class="row-num">№ ${String(p.n).padStart(3,'0')}</div>
+        <div class="row-tags">${tags}</div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function onCityChange(){
+  const v = document.getElementById("citySelect").value;
+  if(v === "istanbul") return;
+  if(v === "riyadh"){
+    alert("صفحة الرياض قيد التجهيز قريبًا ☁️");
+    document.getElementById("citySelect").value = "istanbul";
+  }
+}
+
+document.getElementById("totalCount").textContent = PLACES.length;
+document.getElementById("catCount").textContent   = CATEGORIES.length - 1;
+document.getElementById("areaCount").textContent  = AREAS.length - 1;
+
+renderCatChips();
+renderAreaChips();
+render();
+
+/* Re-apply cached Google photos after each render (because innerHTML wipes the swap) */
+const _origRender = render;
+render = function(){
+  _origRender();
+  // Restore Google images from in-memory cache for visible rows
+  for(const p of PLACES){
+    if(p.googleImg){
+      const el = document.querySelector(`img[data-place-id="${p.n}"]`);
+      if(el && el.src !== p.googleImg) el.src = p.googleImg;
+    }
+  }
+};
+
+/* Kick off Google Places hydration in the background */
+if(GOOGLE_API_KEY && GOOGLE_API_KEY.startsWith('AIza')){
+  setTimeout(() => hydrateGooglePhotos(), 100);
+}
+
+/* Collapse the top bar on scroll (mobile only) */
+(function(){
+  const header = document.querySelector('header');
+  const mq = window.matchMedia('(max-width:780px)');
+  let ticking = false;
+  function onScroll(){
+    if(!mq.matches){ header.classList.remove('is-scrolled'); return; }
+    if(window.scrollY > 40) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  }
+  window.addEventListener('scroll', () => {
+    if(!ticking){
+      requestAnimationFrame(() => { onScroll(); ticking = false; });
+      ticking = true;
+    }
+  }, { passive:true });
+  mq.addEventListener?.('change', onScroll);
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
